@@ -1,0 +1,3 @@
+interface:
+  display_name: "ComfyUI Prompt Studio"
+  short_description: "Create and refine art-directed prompts for image models"

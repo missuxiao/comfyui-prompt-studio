@@ -121,6 +121,10 @@ def reject_constant(value):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors=stream.errors)
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("draft", type=Path, help="UTF-8 caption or Layout JSON draft")
     parser.add_argument("--output", type=Path, help="Write prompt to a file instead of stdout")

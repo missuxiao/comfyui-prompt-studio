@@ -8,6 +8,36 @@
 
 ---
 
+## 改写前后对照 · Krea 2 创意改写
+
+请 Agent 使用 `comfyui-prompt-studio` 的 B 创意改写，把下面这条 Krea 2 提示词写得更具体。
+
+| 改写前 | 改写后 |
+| --- | --- |
+| ![Krea 2 改写前的成图](assets/krea2-before.png) | ![Krea 2 改写后的成图](assets/krea2-after.png) |
+
+两张图均由 ComfyUI 0.42.5 实跑，沿用 Krea 2 Turbo 文生图模板的采样设置。API 工作流将提示词直接送入 Krea 2 文本编码器，关闭提示词扩写与 LoRA。两次均使用 `krea2/krea2_turbo_fp8.safetensors`、`qwen3vl_4b_fp8_scaled.safetensors` 和 `qwen_image_vae.safetensors`，参数为 Euler / simple、8 步、CFG 1.0、降噪强度 1.0、1024 × 1024、种子 42，负向条件置零。两次仅替换正向提示词。
+
+### 改写前
+
+```text
+a girl in a cafe, rainy day, warm light, masterpiece, best quality, 8k, ultra detailed, cinematic lighting, photorealistic
+```
+
+### 改写后
+
+```text
+A candid medium shot of a young woman seated at a small corner table beside a rain-streaked cafe window, seen slightly off-center with the wet glass and empty street filling the left third. Cool overcast daylight from the rain-soaked street washes across her profile, her dark wool coat, and the condensation on the glass, while a single low-wattage tungsten pendant lamp deep behind the counter catches only the rim of her ceramic cup and a warm reflection on the wet tabletop. Shot on 35mm film with subtle shadow grain, slight halation around the warm interior bulb, and natural fabric creases; keep the rest of the cafe receding into muted slate and warm umber shadows.
+```
+
+- 窗外冷光照出侧脸，钨丝灯在杯沿和桌面留下暖色高光。
+- 雨窗和空街占据画面左侧三分之一，人物偏离中心。
+- 用胶片颗粒、灯泡晕染和衣料褶皱描述可见的质感。
+
+回复 **1** 可压暗灯光、收窄到冷灰蓝色调，回复 **2** 可从门框后取景、突出桌面反光。
+
+---
+
 ## 核心功能
 
 - **5 类独立入口路由，严禁混跑（`SKILL.md`）**
@@ -53,10 +83,29 @@ comfyui-prompt-studio/
 
 ---
 
-## 使用方式
+## 快速上手
 
-### 1. 作为 Agent Skill 使用
-将本目录放入 Agent 的 Skills 目录（如 `.agents/skills/comfyui-prompt-studio` 或 `~/.agents/skills/comfyui-prompt-studio`），Agent 会自动读取 `SKILL.md` 并按意图路由执行。
+### 1. 安装并试用 Skill
+
+在项目根目录打开 PowerShell，安装到当前项目：
+
+```powershell
+git clone https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
+```
+
+在 Bash 中可安装到用户级目录：
+
+```bash
+git clone https://github.com/missuxiao/comfyui-prompt-studio.git ~/.agents/skills/comfyui-prompt-studio
+```
+
+也可下载 [v1.0 源码归档](https://github.com/missuxiao/comfyui-prompt-studio/releases/tag/v1.0)，解压到任一位置。将 `SKILL.md` 放在 `comfyui-prompt-studio` 目录的根目录下。
+
+把以下任意一句发给 Agent 即可试用。
+
+- `使用 comfyui-prompt-studio，把“暴风雨中的孤独灯塔”写成 FLUX 提示词。`
+- `使用 comfyui-prompt-studio 的 B 创意改写，把“a girl in a cafe, rainy day, warm light, 8k, masterpiece”改成适用于 Krea 2 的提示词。`
+- `使用 comfyui-prompt-studio 的 C 保守优化，润色“a red bicycle lean against a brick wall, centered composition, masterpiece”，保留构图和主体。`
 
 ### 2. 编译 MOSS-Image Layout 草稿
 当需要精确控制文字排版、多格构图或区域配色时，使用编译器校验并生成 MOSS-Image 提示词：
@@ -76,4 +125,5 @@ python -m unittest discover -s tests -v
 
 ## 许可说明
 
-- `scripts/compile_moss_prompt.py` 基于 [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) 衍生，遵循 Apache-2.0 许可（见 `scripts/LICENSE-OpenMOSS.txt`）。
+- 本仓库采用 [MIT 许可](LICENSE)。
+- `scripts/compile_moss_prompt.py` 源自 [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image)，采用 [Apache-2.0 许可](scripts/LICENSE-OpenMOSS.txt)。

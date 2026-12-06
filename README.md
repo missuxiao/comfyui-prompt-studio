@@ -1,6 +1,6 @@
 # ComfyUI Prompt Studio
 
-[中文文档](README.zh-CN.md) | [Changelog](CHANGELOG.md)
+[中文文档](README.zh-CN.md) | [Changelog](CHANGELOG.md) | [Quick start](#quick-start)
 
 **ComfyUI Prompt Studio** is an agent skill that turns rough ideas, existing prompts, reference images, or failed renders into ready-to-use, art-directed prompts for ComfyUI and modern image generation models.
 
@@ -8,33 +8,27 @@ It decouples **visual art direction** from **model-specific syntax**, allowing o
 
 ---
 
-## Before and after · Krea 2 creative rewrite
-
-Ask the agent to use `comfyui-prompt-studio` (Route B) to make the following Krea 2 prompt more visually specific.
+## Anime comparison · Krea 2 creative rewrite
 
 | Before | After |
 | --- | --- |
-| ![Before rewrite, Krea 2 render](assets/krea2-before.png) | ![After rewrite, Krea 2 render](assets/krea2-after.png) |
+| ![Before](assets/krea2-anime-before.png) | ![After](assets/krea2-anime-after.png) |
 
-Rendered in ComfyUI 0.42.5 with the Krea 2 Turbo text-to-image template's sampling settings. The API graph sends the prompt straight to the Krea 2 text encoder, with prompt expansion and LoRA disabled. Both runs use `krea2/krea2_turbo_fp8.safetensors`, `qwen3vl_4b_fp8_scaled.safetensors`, and `qwen_image_vae.safetensors`. Settings are Euler / simple, 8 steps, CFG 1.0, denoise 1.0, 1024 × 1024, seed 42, and zeroed negative conditioning. Only the positive prompt changes.
+Both prompts describe a short-haired character with a clear umbrella at a seaside station. The rewrite places her on the left, sends the tracks diagonally into the distance, and specifies warm rim light against blue-gray platform shadows.
+
+Renders by Xiao. Both use the same ComfyUI workflow and Krea 2 Turbo FP8 with seed 100, 1088 × 1456, Euler / simple, 8 steps, and CFG 1.0. LoRA and prompt expansion were off for both renders.
 
 ### Before
 
 ```text
-a girl in a cafe, rainy day, warm light, masterpiece, best quality, 8k, ultra detailed, cinematic lighting, photorealistic
+1girl, solo, short hair, holding umbrella, clear umbrella, train platform, ocean in background, sunset, anime style, windy, quiet mood
 ```
 
 ### After
 
 ```text
-A candid medium shot of a young woman seated at a small corner table beside a rain-streaked cafe window, seen slightly off-center with the wet glass and empty street filling the left third. Cool overcast daylight from the rain-soaked street washes across her profile, her dark wool coat, and the condensation on the glass, while a single low-wattage tungsten pendant lamp deep behind the counter catches only the rim of her ceramic cup and a warm reflection on the wet tabletop. Shot on 35mm film with subtle shadow grain, slight halation around the warm interior bulb, and natural fabric creases; keep the rest of the cafe receding into muted slate and warm umber shadows.
+anime style, 1girl, solo, short hair blowing in the sea breeze, holding a clear umbrella, wide shot of a seaside train platform, girl standing on the left third of the frame, railway tracks running diagonally from the lower right toward the distant end of the platform, open sea visible beyond the tracks, low sunset behind the girl, thin amber light along the edge of the umbrella and her windblown hair, a faint glint on the rails, platform in soft blue-gray shadow, quiet mood
 ```
-
-- Cool window light defines the face, while a tungsten lamp adds warm highlights to the cup and table.
-- The window and empty street occupy the left third, leaving the subject off-center.
-- Film grain, halation, and fabric creases give the model concrete texture cues.
-
-Reply with **1** to dim the lamp and push the palette toward cool slate, or **2** to frame the scene from behind a doorway and bring the table reflections forward.
 
 ---
 
@@ -90,21 +84,21 @@ comfyui-prompt-studio/
 Run the project-local command in PowerShell from your project root:
 
 ```powershell
-git clone https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
+git clone --depth 1 https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
 ```
 
 For a user-wide install in Bash:
 
 ```bash
-git clone https://github.com/missuxiao/comfyui-prompt-studio.git ~/.agents/skills/comfyui-prompt-studio
+git clone --depth 1 https://github.com/missuxiao/comfyui-prompt-studio.git ~/.agents/skills/comfyui-prompt-studio
 ```
 
-You can also extract a [v1.0 source archive](https://github.com/missuxiao/comfyui-prompt-studio/releases/tag/v1.0) to either location. Keep `SKILL.md` directly inside the `comfyui-prompt-studio` directory.
+Run the project-local command from your project root with Git installed. You can also [download the current main branch ZIP](https://github.com/missuxiao/comfyui-prompt-studio/archive/refs/heads/main.zip). Rename the extracted top-level folder to `comfyui-prompt-studio` and move it under `.agents/skills/` so the folder directly contains `SKILL.md`. Source ZIPs in [Releases](https://github.com/missuxiao/comfyui-prompt-studio/releases/latest) correspond to their version tags.
 
-Try sending one of these requests to your agent.
+Open a new Codex session in that project and send one of these requests. Codex writes the prompt in chat. Use your own ComfyUI workflow to render it.
 
 - `Use comfyui-prompt-studio to turn “a lonely lighthouse in a storm” into a FLUX prompt.`
-- `Use comfyui-prompt-studio Route B for Krea 2 to rewrite “a girl in a cafe, rainy day, warm light, 8k, masterpiece”.`
+- `Use $comfyui-prompt-studio Route B to rewrite this Krea 2 anime prompt. Preserve the subject and scene: 1girl, solo, short hair, holding umbrella, clear umbrella, train platform, ocean in background, sunset, anime style, windy, quiet mood`
 - `Use comfyui-prompt-studio Route C to polish “a red bicycle lean against a brick wall, centered composition, masterpiece”. Keep the composition and subject.`
 
 ### 2. Compile MOSS-Image Layout Drafts

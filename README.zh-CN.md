@@ -1,6 +1,6 @@
 # ComfyUI Prompt Studio
 
-[English](README.md) | [更新日志 (Changelog)](CHANGELOG.md)
+[English](README.md) | [更新日志 (Changelog)](CHANGELOG.md) | [快速上手](#快速上手)
 
 **ComfyUI Prompt Studio** 是一个面向图像生成工作流的 Agent Skill，用于将一句话灵感、旧提示词、参考图或失败出图，转化为可直接复制使用、具备明确审美表达的提示词。
 
@@ -8,33 +8,27 @@
 
 ---
 
-## 改写前后对照 · Krea 2 创意改写
-
-请 Agent 使用 `comfyui-prompt-studio` 的 B 创意改写，把下面这条 Krea 2 提示词写得更具体。
+## 动漫对照 · Krea 2 创意改写
 
 | 改写前 | 改写后 |
 | --- | --- |
-| ![Krea 2 改写前的成图](assets/krea2-before.png) | ![Krea 2 改写后的成图](assets/krea2-after.png) |
+| ![改写前](assets/krea2-anime-before.png) | ![改写后](assets/krea2-anime-after.png) |
 
-两张图均由 ComfyUI 0.42.5 实跑，沿用 Krea 2 Turbo 文生图模板的采样设置。API 工作流将提示词直接送入 Krea 2 文本编码器，关闭提示词扩写与 LoRA。两次均使用 `krea2/krea2_turbo_fp8.safetensors`、`qwen3vl_4b_fp8_scaled.safetensors` 和 `qwen_image_vae.safetensors`，参数为 Euler / simple、8 步、CFG 1.0、降噪强度 1.0、1024 × 1024、种子 42，负向条件置零。两次仅替换正向提示词。
+两组提示词都保留短发角色、透明雨伞和海边车站。改写明确了左侧人物、向远处延伸的斜向铁轨，以及伞缘的暖色逆光和站台的蓝灰阴影。
+
+示例由 Xiao 提供。两图均用同一 ComfyUI 工作流和 Krea 2 Turbo FP8，种子 100，1088 × 1456，Euler / simple，8 步，CFG 1.0。两组均关闭 LoRA 和提示词扩写。
 
 ### 改写前
 
 ```text
-a girl in a cafe, rainy day, warm light, masterpiece, best quality, 8k, ultra detailed, cinematic lighting, photorealistic
+1girl, solo, short hair, holding umbrella, clear umbrella, train platform, ocean in background, sunset, anime style, windy, quiet mood
 ```
 
 ### 改写后
 
 ```text
-A candid medium shot of a young woman seated at a small corner table beside a rain-streaked cafe window, seen slightly off-center with the wet glass and empty street filling the left third. Cool overcast daylight from the rain-soaked street washes across her profile, her dark wool coat, and the condensation on the glass, while a single low-wattage tungsten pendant lamp deep behind the counter catches only the rim of her ceramic cup and a warm reflection on the wet tabletop. Shot on 35mm film with subtle shadow grain, slight halation around the warm interior bulb, and natural fabric creases; keep the rest of the cafe receding into muted slate and warm umber shadows.
+anime style, 1girl, solo, short hair blowing in the sea breeze, holding a clear umbrella, wide shot of a seaside train platform, girl standing on the left third of the frame, railway tracks running diagonally from the lower right toward the distant end of the platform, open sea visible beyond the tracks, low sunset behind the girl, thin amber light along the edge of the umbrella and her windblown hair, a faint glint on the rails, platform in soft blue-gray shadow, quiet mood
 ```
-
-- 窗外冷光照出侧脸，钨丝灯在杯沿和桌面留下暖色高光。
-- 雨窗和空街占据画面左侧三分之一，人物偏离中心。
-- 用胶片颗粒、灯泡晕染和衣料褶皱描述可见的质感。
-
-回复 **1** 可压暗灯光、收窄到冷灰蓝色调，回复 **2** 可从门框后取景、突出桌面反光。
 
 ---
 
@@ -90,21 +84,21 @@ comfyui-prompt-studio/
 在项目根目录打开 PowerShell，安装到当前项目：
 
 ```powershell
-git clone https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
+git clone --depth 1 https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
 ```
 
 在 Bash 中可安装到用户级目录：
 
 ```bash
-git clone https://github.com/missuxiao/comfyui-prompt-studio.git ~/.agents/skills/comfyui-prompt-studio
+git clone --depth 1 https://github.com/missuxiao/comfyui-prompt-studio.git ~/.agents/skills/comfyui-prompt-studio
 ```
 
-也可下载 [v1.0 源码归档](https://github.com/missuxiao/comfyui-prompt-studio/releases/tag/v1.0)，解压到任一位置。将 `SKILL.md` 放在 `comfyui-prompt-studio` 目录的根目录下。
+在安装了 Git 的机器上，从项目根目录运行上面的项目级命令。也可直接[下载当前 main 的 ZIP](https://github.com/missuxiao/comfyui-prompt-studio/archive/refs/heads/main.zip)，将解压后的外层目录改名为 `comfyui-prompt-studio` 并移动到 `.agents/skills/`，确认目录里直接包含 `SKILL.md`。[Releases](https://github.com/missuxiao/comfyui-prompt-studio/releases/latest) 的源码 ZIP 对应其版本标签。
 
-把以下任意一句发给 Agent 即可试用。
+在该项目打开新的 Codex 会话，发送以下任意一句。提示词生成可直接在会话中进行，出图使用你自己的 ComfyUI 工作流。
 
 - `使用 comfyui-prompt-studio，把“暴风雨中的孤独灯塔”写成 FLUX 提示词。`
-- `使用 comfyui-prompt-studio 的 B 创意改写，把“a girl in a cafe, rainy day, warm light, 8k, masterpiece”改成适用于 Krea 2 的提示词。`
+- `$comfyui-prompt-studio 用 B 创意改写这条 Krea 2 动漫提示词，保留主体和场景：1girl, solo, short hair, holding umbrella, clear umbrella, train platform, ocean in background, sunset, anime style, windy, quiet mood`
 - `使用 comfyui-prompt-studio 的 C 保守优化，润色“a red bicycle lean against a brick wall, centered composition, masterpiece”，保留构图和主体。`
 
 ### 2. 编译 MOSS-Image Layout 草稿

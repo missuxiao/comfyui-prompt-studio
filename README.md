@@ -8,6 +8,36 @@ It decouples **visual art direction** from **model-specific syntax**, allowing o
 
 ---
 
+## Before and after · Krea 2 creative rewrite
+
+Ask the agent to use `comfyui-prompt-studio` (Route B) to make the following Krea 2 prompt more visually specific.
+
+| Before | After |
+| --- | --- |
+| ![Before rewrite, Krea 2 render](assets/krea2-before.png) | ![After rewrite, Krea 2 render](assets/krea2-after.png) |
+
+Rendered in ComfyUI 0.42.5 with the Krea 2 Turbo text-to-image template's sampling settings. The API graph sends the prompt straight to the Krea 2 text encoder, with prompt expansion and LoRA disabled. Both runs use `krea2/krea2_turbo_fp8.safetensors`, `qwen3vl_4b_fp8_scaled.safetensors`, and `qwen_image_vae.safetensors`. Settings are Euler / simple, 8 steps, CFG 1.0, denoise 1.0, 1024 × 1024, seed 42, and zeroed negative conditioning. Only the positive prompt changes.
+
+### Before
+
+```text
+a girl in a cafe, rainy day, warm light, masterpiece, best quality, 8k, ultra detailed, cinematic lighting, photorealistic
+```
+
+### After
+
+```text
+A candid medium shot of a young woman seated at a small corner table beside a rain-streaked cafe window, seen slightly off-center with the wet glass and empty street filling the left third. Cool overcast daylight from the rain-soaked street washes across her profile, her dark wool coat, and the condensation on the glass, while a single low-wattage tungsten pendant lamp deep behind the counter catches only the rim of her ceramic cup and a warm reflection on the wet tabletop. Shot on 35mm film with subtle shadow grain, slight halation around the warm interior bulb, and natural fabric creases; keep the rest of the cafe receding into muted slate and warm umber shadows.
+```
+
+- Cool window light defines the face, while a tungsten lamp adds warm highlights to the cup and table.
+- The window and empty street occupy the left third, leaving the subject off-center.
+- Film grain, halation, and fabric creases give the model concrete texture cues.
+
+Reply with **1** to dim the lamp and push the palette toward cool slate, or **2** to frame the scene from behind a doorway and bring the table reflections forward.
+
+---
+
 ## Key Features
 
 - **5 Isolated Intent Routes (`SKILL.md`)**
@@ -53,10 +83,29 @@ comfyui-prompt-studio/
 
 ---
 
-## Usage
+## Quick start
 
-### 1. Use as an Agent Skill
-Place this directory into your agent's skills folder (e.g., `.agents/skills/comfyui-prompt-studio` or `~/.agents/skills/comfyui-prompt-studio`). The agent will read `SKILL.md` and route your request automatically.
+### 1. Install and try the skill
+
+Run the project-local command in PowerShell from your project root:
+
+```powershell
+git clone https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
+```
+
+For a user-wide install in Bash:
+
+```bash
+git clone https://github.com/missuxiao/comfyui-prompt-studio.git ~/.agents/skills/comfyui-prompt-studio
+```
+
+You can also extract a [v1.0 source archive](https://github.com/missuxiao/comfyui-prompt-studio/releases/tag/v1.0) to either location. Keep `SKILL.md` directly inside the `comfyui-prompt-studio` directory.
+
+Try sending one of these requests to your agent.
+
+- `Use comfyui-prompt-studio to turn “a lonely lighthouse in a storm” into a FLUX prompt.`
+- `Use comfyui-prompt-studio Route B for Krea 2 to rewrite “a girl in a cafe, rainy day, warm light, 8k, masterpiece”.`
+- `Use comfyui-prompt-studio Route C to polish “a red bicycle lean against a brick wall, centered composition, masterpiece”. Keep the composition and subject.`
 
 ### 2. Compile MOSS-Image Layout Drafts
 For precise multi-element or text-layout prompts in MOSS-Image, validate and compile your UTF-8 Layout JSON draft:
@@ -76,4 +125,5 @@ python -m unittest discover -s tests -v
 
 ## License
 
-- `scripts/compile_moss_prompt.py` is derived from [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) under the Apache-2.0 License (`scripts/LICENSE-OpenMOSS.txt`).
+- This repository uses the [MIT License](LICENSE).
+- The MOSS-Image compiler at `scripts/compile_moss_prompt.py` is derived from [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image) and uses the [Apache-2.0 License](scripts/LICENSE-OpenMOSS.txt).

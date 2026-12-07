@@ -1,10 +1,34 @@
 # ComfyUI Prompt Studio
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Examples](#examples)
 
-Turn an idea, an existing prompt, or a reference image into a prompt for your image model. You can also use the skill to diagnose a render. Copy the result into your own ComfyUI workflow.
+ComfyUI Prompt Studio is a prompt-writing skill for Codex and other assistants that support `SKILL.md`. Work on the prompt in chat, then paste it into your own ComfyUI workflow to render.
 
-## Anime example
+- If you only want to change the light, color, or one detail in an existing prompt, mark the wording, LoRA trigger words, and weights you want kept as written.
+- Bring an idea or a reference image to get a prompt for Anima, Krea 2, MOSS-Image, FLUX, or SDXL. See the [model guide](references/models.md).
+- If a render looks off, check the prompt, reference image weight, or workflow settings.
+
+## Quick start
+
+To install the skill for one Codex project, run the command below from the project root.
+
+```sh
+git clone --depth 1 https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
+```
+
+Open a new Codex session in that project, paste your existing prompt, and add the request below.
+
+> Use $comfyui-prompt-studio to change the light to soft window light. Keep the composition, LoRA trigger words, weights, and the rest of the prompt exactly as written.
+
+For example, `neon side light` can become `soft window light` while the rest of the prompt stays verbatim.
+
+For a user-wide install in Bash, replace the last path in the command with `~/.agents/skills/comfyui-prompt-studio`. You can also download the [main branch ZIP](https://github.com/missuxiao/comfyui-prompt-studio/archive/refs/heads/main.zip) or a [release archive](https://github.com/missuxiao/comfyui-prompt-studio/releases/latest). Name the extracted folder `comfyui-prompt-studio` and move it under `.agents/skills/` so it contains `SKILL.md` directly. For other assistants, check their documentation for the skill directory.
+
+## Examples
+
+Both examples below show a rewrite that adjusts the framing and lighting.
+
+### Anime example
 
 | Before | After |
 | --- | --- |
@@ -14,7 +38,7 @@ Both prompts describe a short-haired character with a clear umbrella at a seasid
 
 Renders by Xiao. Both use the same ComfyUI workflow and Krea 2 Turbo FP8 with seed 100, 1088 × 1456, Euler / simple, 8 steps, and CFG 1.0. LoRA and prompt expansion were off for both renders.
 
-### Before
+#### Before
 
 ```text
 1girl, solo, short hair, holding umbrella, clear
@@ -22,7 +46,7 @@ umbrella, train platform, ocean in background,
 sunset, anime style, windy, quiet mood
 ```
 
-### After
+#### After
 
 ```text
 anime style, 1girl, solo, short hair blowing in the
@@ -37,7 +61,7 @@ hair, a faint glint on the rails, platform in soft
 blue-gray shadow, quiet mood
 ```
 
-## Photorealistic example
+### Photorealistic example
 
 | Before | After |
 | --- | --- |
@@ -45,14 +69,14 @@ blue-gray shadow, quiet mood
 
 Both renders show an old coastal lighthouse after rain. In the rewrite, the tower sits to the right and wet rock ledges lead toward it. Pools reflect the sky. Both runs use Krea 2 Turbo FP8, seed 271828, 1024 × 1024, Euler / simple, 8 steps, and CFG 1.0, with LoRA and expansion off. Only the positive prompt changes.
 
-### Before
+#### Before
 
 ```text
 Photograph of an old lighthouse on a rocky coast
 after rain. No people.
 ```
 
-### After
+#### After
 
 ```text
 A wide, eye-level photograph of an old stone
@@ -67,44 +91,14 @@ reflecting the pale sky. Keep the coast empty of
 people.
 ```
 
-## What it does
-
-- Draft a prompt from an idea, or rewrite the lighting and framing while keeping the subject and scene.
-- Make targeted edits, describe a reference image, or diagnose a prompt or workflow issue.
-- Adapt prompts for Anima, Krea 2, MOSS-Image, FLUX, and SDXL. See the [model guide](references/models.md).
-
-## Quick start
-
-### 1. Install and try the skill
-
-Run the project-local command in PowerShell from your project root:
-
-```powershell
-git clone --depth 1 https://github.com/missuxiao/comfyui-prompt-studio.git .agents/skills/comfyui-prompt-studio
-```
-
-For a user-wide install in Bash:
-
-```bash
-git clone --depth 1 https://github.com/missuxiao/comfyui-prompt-studio.git ~/.agents/skills/comfyui-prompt-studio
-```
-
-Run the project-local command from your project root with Git installed. You can also [download the current main branch ZIP](https://github.com/missuxiao/comfyui-prompt-studio/archive/refs/heads/main.zip). Rename the extracted top-level folder to `comfyui-prompt-studio` and move it under `.agents/skills/` so the folder directly contains `SKILL.md`. Source ZIPs in [Releases](https://github.com/missuxiao/comfyui-prompt-studio/releases/latest) correspond to their version tags.
-
-Open a new Codex session in that project and send one of these requests. Codex writes the prompt in chat. Use your own ComfyUI workflow to render it.
-
-- `Use comfyui-prompt-studio to turn “a lonely lighthouse in a storm” into a FLUX prompt.`
-- `Use $comfyui-prompt-studio Route B to rewrite this Krea 2 anime prompt. Preserve the subject and scene: 1girl, solo, short hair, holding umbrella, clear umbrella, train platform, ocean in background, sunset, anime style, windy, quiet mood`
-- `Use comfyui-prompt-studio Route C to polish “a red bicycle lean against a brick wall, centered composition, masterpiece”. Keep the composition and subject.`
-
-### 2. Compile MOSS-Image Layout Drafts
+## Compile MOSS-Image Layout Drafts
 For precise multi-element or text-layout prompts in MOSS-Image, validate and compile your UTF-8 Layout JSON draft:
 
 ```bash
 python scripts/compile_moss_prompt.py draft.json
 ```
 
-### 3. Run Unit Tests
+## Run Unit Tests
 Verify the MOSS-Image compiler (11 `unittest` cases, Python standard library only):
 
 ```bash

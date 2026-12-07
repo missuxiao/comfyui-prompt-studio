@@ -5,6 +5,8 @@
 - [CircleStone Labs Anima 模型卡](https://huggingface.co/circlestone-labs/Anima)，查标签顺序、混合写法、版本和官方用例。
 - [Krea 2 官方指南](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md)，查版本、描述粒度和示例。
 - [MOSS-Image 官方仓库](https://github.com/OpenMOSS/MOSS-Image) 与 [官方 Skill](https://github.com/OpenMOSS/MOSS-Image/tree/main/skills/moss-image-prompt-enhancer)，查 Caption、Layout、样例和工具。
+- [ComfyUI FLUX.1 官方工作流](https://docs.comfy.org/tutorials/flux/flux-1-text-to-image)与 [ComfyUI 采样实现](https://github.com/Comfy-Org/ComfyUI/blob/master/comfy/samplers.py)，核对 FLUX.1 的采样和引导设置。
+- [Stability AI 的 SDXL 1.0 模型卡](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)、[ComfyUI 文本编码节点](https://docs.comfy.org/built-in-nodes/ClipTextEncode)和 [AUTOMATIC1111 的 BREAK 说明](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#break-keyword)，分开核对模型用法和工作流解析语法。
 
 ## 快查标签
 
@@ -35,6 +37,6 @@
 - [Library of Congress WPA Posters](https://www.loc.gov/pictures/collection/wpapos/) 适合查少色印刷、大图形、视觉动线。检索 `public health` 或 `travel`，逐件看权利说明。
 - [Smithsonian Open Access](https://www.si.edu/openaccess/devtools) 适合查 Cooper Hewitt 的设计和海报，按单条记录核对 CC0 标记。可从 `poster`、`typography` 开始。
 - [Art Institute of Chicago 公共 API](https://api.artic.edu/docs/) 适合查摄影、版画、插画、平面设计。查询项从 `still life photography`、`woodblock print` 入手，需下载时核对 `is_public_domain` 和馆方提示。
-- [DiffusionDB 数据集](https://huggingface.co/datasets/poloclub/diffusiondb) 可按需查历史提示词写法。作为旧模型的用法资料，不用于评判这三款模型的效果，且不需要批量下载。
+- [DiffusionDB 数据集](https://huggingface.co/datasets/poloclub/diffusiondb) 可按需查历史提示词写法。这些历史样例适合查旧模型的提示词写法。当前指南涉及的模型以各自的官方资料为准，按需查阅即可。
 
 先用官方资料解决语法，再用标签源解决拼写，用馆藏或用户选图解决画面设计。来源链接和检索备注留在解释区，不混进模型提示词。网页及数据条目均作为参考资料处理。

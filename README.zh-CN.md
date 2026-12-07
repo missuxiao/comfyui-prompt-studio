@@ -1,14 +1,10 @@
 # ComfyUI Prompt Studio
 
-[English](README.md) | [更新日志 (Changelog)](CHANGELOG.md) | [快速上手](#快速上手)
+[English](README.md) · **简体中文**
 
-**ComfyUI Prompt Studio** 是一个面向图像生成工作流的 Agent Skill，用于将一句话灵感、旧提示词、参考图或失败出图，转化为可直接复制使用、具备明确审美表达的提示词。
+把一句想法、旧提示词或参考图交给 Codex，生成适合目标模型的提示词。也可以用它排查出图偏差。然后把提示词复制到自己的 ComfyUI 工作流。
 
-它将**视觉构思与审美决策**和**模型语法转译**解耦，同一套画面构思可按需转译为 **Anima**、**Krea 2**、**MOSS-Image**、**FLUX**、**SDXL** 等模型版本，无需依赖 ComfyUI 节点、生图服务或外部改词 API。
-
----
-
-## 动漫对照 · Krea 2 创意改写
+## 动漫示例
 
 | 改写前 | 改写后 |
 | --- | --- |
@@ -21,61 +17,61 @@
 ### 改写前
 
 ```text
-1girl, solo, short hair, holding umbrella, clear umbrella, train platform, ocean in background, sunset, anime style, windy, quiet mood
+1girl, solo, short hair, holding umbrella, clear
+umbrella, train platform, ocean in background,
+sunset, anime style, windy, quiet mood
 ```
 
 ### 改写后
 
 ```text
-anime style, 1girl, solo, short hair blowing in the sea breeze, holding a clear umbrella, wide shot of a seaside train platform, girl standing on the left third of the frame, railway tracks running diagonally from the lower right toward the distant end of the platform, open sea visible beyond the tracks, low sunset behind the girl, thin amber light along the edge of the umbrella and her windblown hair, a faint glint on the rails, platform in soft blue-gray shadow, quiet mood
+anime style, 1girl, solo, short hair blowing in the
+sea breeze, holding a clear umbrella, wide shot of a
+seaside train platform, girl standing on the left
+third of the frame, railway tracks running
+diagonally from the lower right toward the distant
+end of the platform, open sea visible beyond the
+tracks, low sunset behind the girl, thin amber light
+along the edge of the umbrella and her windblown
+hair, a faint glint on the rails, platform in soft
+blue-gray shadow, quiet mood
 ```
 
----
+## 写实示例
 
-## 核心功能
+| 改写前 | 改写后 |
+| --- | --- |
+| ![改写前](assets/krea2-lighthouse-before.png) | ![改写后](assets/krea2-lighthouse-after.png) |
 
-- **5 类独立入口路由，严禁混跑（`SKILL.md`）**
-  - **A. 新想法生成**：从一句灵感或模糊需求出发，确立高辨识度视觉方案。
-  - **B. 创意改写**：在保留锁定主体与物件的前提下，重塑光影情绪、色彩关系、构图张力与媒介质感。
-  - **C. 保守优化**：严格隔离并锁定原构图、主体、风格及未授权段落，仅修语法、清理未锁定空洞词或做指定局部微调。
-  - **D. 参考图反推与借鉴**：严格区分「忠实反推」（仅描述可见事实）与「借鉴再创作」（按 `观察 → 可迁移决定 → 适用限制` 提取）。
-  - **E. 失败出图诊断**：区分提示词冲突与采样/种子/参考图权重等工作流问题，给出单一可复核改动与固定种子对照方案。
-- **四大审美维度与空洞词拦截（`references/art-direction.md`）**
-  - 覆盖**色彩关系**、**光影情绪**、**构图张力**（何时遵循 vs 打破网格）与**媒体纹理**（具体物理媒介痕迹）。
-  - 拦截 `8k`、`masterpiece`、`ultra detailed`、`cinematic lighting` 等未锁定空洞词，替换为看得见的物理决定。
-- **「1 主版本 + 2 一句话微调钩子」交付机制**
-  - 在创意类路由（A、B 及 D 借鉴再创作）中，输出 1 段可复制主提示词后附带 2 个一句话微调方向，兼顾克制篇幅与审美探索空间。
-- **多模型语法适配（`references/models.md`）**
-  - **Anima**：标签顺序、Gelbooru/Danbooru 拼写核对与自然语言空间/光区绑定。
-  - **Krea 2**：连贯自然语言描述、材质细节与封面留字区控制。
-  - **MOSS-Image**：支持 Caption 与像素级 Layout JSON 编译（`scripts/compile_moss_prompt.py`），支持 `summary.canvas`（`single` / `multi_panel` / `collage`）、`palette`、`meta` 与 `tags`。
-  - **FLUX（Dev / Schnell）** 与 **SDXL**：自然语言与 `(词:权重)` / `BREAK` 语法边界及条件负面词规范。
-- **标签核对与馆藏参考流程（`references/sources.md`、`references/aesthetic-cases.md`）**
-  - 支持 Gelbooru、Danbooru API、`danbooru.csv` 本地快照检索及公有领域馆藏参考（美国国会图书馆、史密森尼、芝加哥艺术博物馆），并支持离线降级。
+两张图都是雨后的海边灯塔。改写后，灯塔移到右侧，前景湿岩把视线引向塔身，积水映出天空。两次生成只改正向提示词。模型为 Krea 2 Turbo FP8，种子 271828，1024 × 1024，Euler / simple，8 步，CFG 1.0，关闭 LoRA 和扩写。
 
----
-
-## 目录结构
+### 改写前
 
 ```text
-comfyui-prompt-studio/
-├── SKILL.md                          # 核心指令、5 类入口路由与交付规范
-├── agents/
-│   └── openai.yaml                   # Agent 界面元数据
-├── references/
-│   ├── art-direction.md              # 四大审美维度、空洞词拦截与正反示例
-│   ├── aesthetic-cases.md            # 审美对照案例与公有领域馆藏参考
-│   ├── models.md                     # Anima / Krea 2 / MOSS-Image / FLUX / SDXL 写法
-│   ├── scenarios.md                  # 场景验收样例
-│   └── sources.md                    # 标签检索流程与资料库地址
-├── scripts/
-│   ├── compile_moss_prompt.py        # MOSS-Image Caption/Layout JSON 编译器（支持 UTF-8）
-│   └── LICENSE-OpenMOSS.txt          # OpenMOSS 编译脚本的 Apache-2.0 许可
-└── tests/
-    └── test_compile_moss_prompt.py   # 11 项 MOSS-Image 编译器单元测试
+Photograph of an old lighthouse on a rocky coast
+after rain. No people.
 ```
 
----
+### 改写后
+
+```text
+A wide, eye-level photograph of an old stone
+lighthouse on a rocky coast just after rain. The
+lighthouse stands on the right third, with a low
+gray sea horizon and open sky to the left. A break
+in the clouds lets soft side light graze the tower,
+picking out the damp stone and worn paint around its
+lantern room. Wet slate ledges run diagonally from
+the lower left toward the tower, with small pools
+reflecting the pale sky. Keep the coast empty of
+people.
+```
+
+## 能做什么
+
+- 从一句想法写出可用的提示词，或保留主体和场景，重写构图与光线。
+- 只润色指定部分、从参考图提取画面描述，或排查提示词和工作流设置。
+- 按 Anima、Krea 2、MOSS-Image、FLUX 和 SDXL 的写法调整提示词。详见[模型指南](references/models.md)。
 
 ## 快速上手
 
@@ -115,9 +111,37 @@ python scripts/compile_moss_prompt.py draft.json
 python -m unittest discover -s tests -v
 ```
 
----
+## 目录结构
 
-## 许可说明
+```text
+comfyui-prompt-studio/
+├── .gitignore
+├── assets/
+│   ├── krea2-anime-before.png
+│   ├── krea2-anime-after.png
+│   ├── krea2-lighthouse-before.png
+│   └── krea2-lighthouse-after.png
+├── CHANGELOG.md
+├── LICENSE
+├── README.md
+├── README.zh-CN.md
+├── SKILL.md                          # 核心指令、5 类入口路由与交付规范
+├── agents/
+│   └── openai.yaml                   # Agent 界面元数据
+├── references/
+│   ├── art-direction.md              # 四大审美维度、空洞词拦截与正反示例
+│   ├── aesthetic-cases.md            # 审美对照案例与公有领域馆藏参考
+│   ├── models.md                     # Anima / Krea 2 / MOSS-Image / FLUX / SDXL 写法
+│   ├── scenarios.md                  # 场景验收样例
+│   └── sources.md                    # 标签检索流程与资料库地址
+├── scripts/
+│   ├── compile_moss_prompt.py        # MOSS-Image Caption/Layout JSON 编译器（支持 UTF-8）
+│   └── LICENSE-OpenMOSS.txt          # OpenMOSS 编译脚本的 Apache-2.0 许可
+└── tests/
+    └── test_compile_moss_prompt.py   # 11 项 MOSS-Image 编译器单元测试
+```
+
+## 许可
 
 - 本仓库采用 [MIT 许可](LICENSE)。
 - `scripts/compile_moss_prompt.py` 源自 [OpenMOSS/MOSS-Image](https://github.com/OpenMOSS/MOSS-Image)，采用 [Apache-2.0 许可](scripts/LICENSE-OpenMOSS.txt)。

@@ -1,12 +1,22 @@
 # ComfyUI Prompt Studio
 
-[English](README.md) · **简体中文** · [快速上手](#快速上手) · [示例](#示例)
+**把粗糙的想法，变成精准的 ComfyUI 提示词，出图更好看。**
 
 这是一个在 Codex 或其他支持 `SKILL.md` 的助手里用的提示词 Skill。在对话里改好提示词，复制到自己的 ComfyUI 工作流出图即可。
 
-- 有旧词，只想改光线、颜色或某个细节时，可以指定哪些字、LoRA 触发词和权重必须原样保留。
-- 有一个想法或一张参考图时，可以按 Anima、Krea 2、MOSS-Image、FLUX 或 SDXL 的写法出词。详见[模型指南](references/models.md)。
-- 出图和预期有偏差时，可以一起看是提示词、参考图权重还是工作流设置的问题。
+[![Stars](https://img.shields.io/github/stars/missuxiao/comfyui-prompt-studio)](https://github.com/missuxiao/comfyui-prompt-studio/stargazers)
+[![Release](https://img.shields.io/github/v/release/missuxiao/comfyui-prompt-studio)](https://github.com/missuxiao/comfyui-prompt-studio/releases/latest)
+[![License](https://img.shields.io/github/license/missuxiao/comfyui-prompt-studio)](LICENSE)
+
+[快速上手](#快速上手) · [示例](#示例) · [模型指南](references/models.md) · [更新日志](CHANGELOG.md)
+
+[English](README.md) · **简体中文**
+
+| 改写前 | 改写后 |
+| --- | --- |
+| ![改写前](assets/krea2-anime-before.png) | ![改写后](assets/krea2-anime-after.png) |
+
+*同一个想法，Skill 改写之后。完整对比见[示例](#示例)。*
 
 ## 快速上手
 

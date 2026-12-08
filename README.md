@@ -1,12 +1,22 @@
 # ComfyUI Prompt Studio
 
-**English** · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Examples](#examples)
+**Turn rough ideas into precise ComfyUI prompts — and better renders.**
 
 ComfyUI Prompt Studio is a prompt-writing skill for Codex and other assistants that support `SKILL.md`. Work on the prompt in chat, then paste it into your own ComfyUI workflow to render.
 
-- If you only want to change the light, color, or one detail in an existing prompt, mark the wording, LoRA trigger words, and weights you want kept as written.
-- Bring an idea or a reference image to get a prompt for Anima, Krea 2, MOSS-Image, FLUX, or SDXL. See the [model guide](references/models.md).
-- If a render looks off, check the prompt, reference image weight, or workflow settings.
+[![Stars](https://img.shields.io/github/stars/missuxiao/comfyui-prompt-studio)](https://github.com/missuxiao/comfyui-prompt-studio/stargazers)
+[![Release](https://img.shields.io/github/v/release/missuxiao/comfyui-prompt-studio)](https://github.com/missuxiao/comfyui-prompt-studio/releases/latest)
+[![License](https://img.shields.io/github/license/missuxiao/comfyui-prompt-studio)](LICENSE)
+
+[Quick start](#quick-start) · [Examples](#examples) · [Model guide](references/models.md) · [Changelog](CHANGELOG.md)
+
+**English** · [简体中文](README.zh-CN.md)
+
+| Before | After |
+| --- | --- |
+| ![Before](assets/krea2-anime-before.png) | ![After](assets/krea2-anime-after.png) |
+
+*Same idea, rewritten by the skill. See the full comparison in [Examples](#examples).*
 
 ## Quick start
 
